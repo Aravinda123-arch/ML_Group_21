@@ -1,0 +1,35 @@
+# Local environments, caches and secrets
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep all actual data local; keep folder placeholders
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.xlsx
+*.xls
+*.csv
+*.parquet
+
+# Generated models and large media
+*.pkl
+*.joblib
+*.keras
+*.h5
+*.pt
+*.zip
+*.mp4
+*.mov
+*.tmp
