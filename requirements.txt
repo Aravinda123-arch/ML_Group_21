@@ -4,3 +4,18 @@ pandas==2.2.3
 numpy==2.3.5
 openpyxl==3.1.5
 matplotlib==3.10.8
+
+
+
+# Machine Learning
+scikit-learn>=1.5,<2.0
+
+# Data visualization
+seaborn>=0.13,<1.0
+
+# Model persistence
+joblib>=1.4,<2.0
+
+# Jupyter Notebook
+jupyter>=1.0,<2.0
+ipykernel>=6.29,<7.0

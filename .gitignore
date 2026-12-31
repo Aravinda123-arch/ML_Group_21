@@ -1,35 +1,24 @@
-# Local environments, caches and secrets
+
+# Python virtual environments
 .venv/
 venv/
+env/
+
+# Python cache
 __pycache__/
 *.py[cod]
-.pytest_cache/
+
+# Jupyter temporary files
 .ipynb_checkpoints/
+
+# Local datasets - do not upload
+data/*.csv
+data/*.xlsx
+data/*.xls
+
+# Environment variables
 .env
-.env.*
-!.env.example
+
+# IDE settings
 .vscode/
-.idea/
-.DS_Store
-Thumbs.db
 
-# Keep all actual data local; keep folder placeholders
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-*.xlsx
-*.xls
-*.csv
-*.parquet
-
-# Generated models and large media
-*.pkl
-*.joblib
-*.keras
-*.h5
-*.pt
-*.zip
-*.mp4
-*.mov
-*.tmp
