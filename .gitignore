@@ -11,10 +11,11 @@ __pycache__/
 # Jupyter temporary files
 .ipynb_checkpoints/
 
-# Local datasets - do not upload
-data/*.csv
-data/*.xlsx
-data/*.xls
+
+# Ignore datasets in all data subdirectories
+data/**/*.csv
+data/**/*.xlsx
+data/**/*.xls
 
 # Environment variables
 .env
