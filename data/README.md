@@ -1,10 +1,52 @@
-# Online Retail II dataset
-Source: D. Chen, Online Retail II (2012), UCI Machine Learning Repository.
-- https://archive.ics.uci.edu/dataset/502/online+retail+ii
-- DOI: https://doi.org/10.24432/C5CG6D
-- UCI licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-- Approved workbook: 1,067,371 transaction lines; 8 attributes; two worksheets covering 2009–2011.
-- Columns: Invoice, StockCode, Description, Quantity, InvoiceDate, Price, Customer ID, Country.
-- Pitch's Kaggle mirror: https://www.kaggle.com/datasets/lakshmi25npathi/online-retail-dataset (exact mirror provenance and licence not independently verified).
 
-When Phase 1 begins, copy the group's original `ML Data Set.xlsx` into `data/raw/`. If unavailable, use the UCI source page to obtain the workbook and verify it against the approved version before proceeding. Keep raw and processed data local; do not commit the large dataset or customer-level information to Git. The conversion and audit commands will be documented when Phase 1 is integrated.
+# ShopSense Dataset Documentation
+
+## Dataset Information
+
+- Dataset: Online Retail II
+- Author: Daqing Chen
+- Publisher: UCI Machine Learning Repository
+- Citation year: 2012
+- Transactions: 1,067,371
+- Attributes: 8
+- Original dataset licence: CC BY 4.0
+
+## Sources
+
+Original source:
+https://archive.ics.uci.edu/dataset/502/online+retail+ii
+
+DOI:
+https://doi.org/10.24432/C5CG6D
+
+Kaggle source listed in the approved pitch:
+https://www.kaggle.com/datasets/lakshmi25npathi/online-retail-dataset
+
+The Kaggle mirror licence has not been independently verified.
+
+## Dataset Preparation
+
+1. Obtain the team's approved Online Retail II workbook.
+2. Place it in the local data/raw directory.
+3. Name the workbook ML Data Set.xlsx.
+4. Run src/convert_excel_to_csv.py.
+5. Verify that all 1,067,371 transaction lines are preserved.
+
+## Raw Files
+
+- data/raw/ML Data Set.xlsx
+- data/raw/ShopSense_Online_Retail_II_Raw.csv
+
+These files are maintained locally and excluded from GitHub.
+
+The approved dataset is not changed or replaced.
+
+## Dataset Changes
+
+Phase 1 combines the two Excel worksheets into a single CSV.
+No transaction records are removed or modified during EDA.
+
+## Reference
+
+D. Chen, "Online Retail II," UCI Machine Learning Repository,
+2012, doi: 10.24432/C5CG6D.
