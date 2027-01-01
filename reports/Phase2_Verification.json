@@ -1,0 +1,18 @@
+{
+  "status": "PASSED",
+  "raw_records": 1067371,
+  "eligible_purchase_rows": 779425,
+  "excluded_rows": 287946,
+  "unaccounted_records": 0,
+  "raw_sha256": "4a1e2b359a6d6b36e0b708ee4bb63dfa60bd0b6c9565de790252a9df8f9b41b4",
+  "raw_unchanged": true,
+  "all_original_values_and_order_verified": true,
+  "chronological_split_verified": true,
+  "invoice_overlap_across_splits": false,
+  "split_rows": {
+    "train": 386732,
+    "validation": 143740,
+    "test": 248953
+  },
+  "cleaning_report_sha256": "72f87c1b2d6945af2f5444f52616fac6b4a6e4edd83d473e5928e28c411dc758"
+}

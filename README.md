@@ -126,3 +126,57 @@ Each member maintains an independent implementation and contribution history.
 Phase 1: Dataset Understanding and EDA – Completed after verification.
 
 Next: Phase 2 – Data Cleaning and Preprocessing.
+
+
+
+## Phase 2 – Data Cleaning and Preprocessing
+
+The raw dataset was preserved without modification.
+
+### Cleaning Results
+
+| Measurement | Result |
+|---|---:|
+| Original records | 1,067,371 |
+| Eligible purchase records | 779,425 |
+| Excluded records retained separately | 287,946 |
+| Eligible distinct customers | 5,878 |
+| Unaccounted records | 0 |
+
+### Preprocessing Decisions
+
+- Retain the first occurrence of exact duplicate records.
+- Exclude transactions with missing customer IDs.
+- Exclude cancellation invoices from gross-purchase analysis.
+- Exclude invalid dates and non-positive numerical values.
+- Retain potential wholesale outliers for further analysis.
+- Preserve excluded records locally for auditing.
+
+### Chronological Data Split
+
+| Partition | Records |
+|---|---:|
+| Training | 386,732 |
+| Validation | 143,740 |
+| Testing | 248,953 |
+
+### Execution
+
+Run the following scripts using Python 3.12:
+
+1. src/clean_data.py
+2. src/verify_cleaning.py
+
+Automated tests are available in tests/test_data_cleaning.py.
+
+### Verification Evidence
+
+- [Cleaning Report](reports/Phase2_Cleaning_Report.json)
+- [Verification Report](reports/Phase2_Verification.json)
+
+All original records were reconciled successfully.
+
+### Next Phase
+
+RFM feature engineering, feature selection and scaling
+using training data without data leakage.

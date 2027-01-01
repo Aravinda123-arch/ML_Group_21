@@ -1,0 +1,82 @@
+{
+  "policy": "positive purchase lines for gross-purchase RFM; first exact duplicate retained",
+  "raw_sha256": "4a1e2b359a6d6b36e0b708ee4bb63dfa60bd0b6c9565de790252a9df8f9b41b4",
+  "raw_records": 1067371,
+  "eligible_purchases": 779425,
+  "excluded_from_purchase_view": 287946,
+  "unaccounted_records": 0,
+  "raw_records_removed": 0,
+  "raw_unchanged": true,
+  "primary_exclusions": {
+    "exact_duplicate": 34335,
+    "missing_customer_id": 235151,
+    "missing_invoice": 0,
+    "invalid_invoice_date": 0,
+    "cancellation_invoice": 18390,
+    "invalid_quantity": 0,
+    "nonpositive_quantity": 0,
+    "invalid_price": 0,
+    "nonpositive_price": 70
+  },
+  "overlapping_raw_flags": {
+    "exact_duplicate": 34335,
+    "missing_customer_id": 243007,
+    "missing_invoice": 0,
+    "invalid_invoice_date": 0,
+    "cancellation_invoice": 19494,
+    "invalid_quantity": 0,
+    "nonpositive_quantity": 22950,
+    "invalid_price": 0,
+    "nonpositive_price": 6207
+  },
+  "eligible_distinct_customers": 5878,
+  "eligible_missing_description": 0,
+  "outlier_deletion_rule_applied": false,
+  "scaling_fitted": false,
+  "split_cutoffs": {
+    "train_end_exclusive": "2010-12-01",
+    "validation_end_exclusive": "2011-06-01"
+  },
+  "splits": {
+    "train": {
+      "rows": 386732,
+      "distinct_customers": 4266,
+      "first_invoice": "2009-12-01 07:45:00",
+      "last_invoice": "2010-11-30 19:35:00"
+    },
+    "validation": {
+      "rows": 143740,
+      "distinct_customers": 2718,
+      "first_invoice": "2010-12-01 08:26:00",
+      "last_invoice": "2011-05-31 15:41:00"
+    },
+    "test": {
+      "rows": 248953,
+      "distinct_customers": 3547,
+      "first_invoice": "2011-06-01 07:37:00",
+      "last_invoice": "2011-12-09 12:50:00"
+    }
+  },
+  "files": {
+    "clean": {
+      "path": "data/processed/ShopSense_cleaned_purchases.csv",
+      "sha256": "e440fc7af840f4d26847302a127b9d9ac3f7bba2eef2d3264f19564d6c9cd309"
+    },
+    "excluded": {
+      "path": "data/processed/ShopSense_excluded_transactions.csv",
+      "sha256": "38215a09f17fc619957b81352982743a6566acb1e6dcf2836c1844b6df84c828"
+    },
+    "train": {
+      "path": "data/processed/ShopSense_train.csv",
+      "sha256": "6666484c601906c644dbb2ab1793f065c24537d5765a6771fd489bff3a902d18"
+    },
+    "validation": {
+      "path": "data/processed/ShopSense_validation.csv",
+      "sha256": "a5ad6304fbee24c3c4c38a0905f7bb98c894b7e780e927bf39a9542d63d6eb59"
+    },
+    "test": {
+      "path": "data/processed/ShopSense_test.csv",
+      "sha256": "c92ca224dd799a962bdf2cf711942967d636cc72f9d328593ce1876d4ceeda65"
+    }
+  }
+}
