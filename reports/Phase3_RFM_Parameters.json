@@ -1,0 +1,64 @@
+{
+  "transform": "log1p",
+  "feature_filter": "VarianceThreshold(0.0) on log-transformed training RFM",
+  "features": [
+    "Recency",
+    "Frequency",
+    "Monetary"
+  ],
+  "retained_features": [
+    "Recency",
+    "Frequency",
+    "Monetary"
+  ],
+  "training_log_variance": {
+    "Recency": 1.2825666282052604,
+    "Frequency": 0.3130288978061568,
+    "Monetary": 1.3338832007462964
+  },
+  "training_scaler_mean": [
+    3.413163633645461,
+    1.177837464768987,
+    6.394845174491384
+  ],
+  "training_scaler_scale": [
+    1.1325045819798083,
+    0.5594898549626764,
+    1.1549386134103823
+  ],
+  "training_scaler_variance": [
+    1.2825666282052604,
+    0.3130288978061568,
+    1.3338832007462964
+  ],
+  "pca_explained_variance_ratio": [
+    0.6986424269779707,
+    0.22277864505749728,
+    0.07857892796453197
+  ],
+  "pca_components": [
+    [
+      -0.4858750802535657,
+      0.6287601411863623,
+      0.6071129147398339
+    ],
+    [
+      0.8669193126362912,
+      0.25827424159256446,
+      0.42631598786346925
+    ],
+    [
+      0.11124887310355663,
+      0.7334542255554134,
+      -0.6705733272715947
+    ]
+  ],
+  "pca_mean": [
+    -1.7880400556731145e-16,
+    7.314709318662741e-17,
+    3.372893741383375e-16
+  ],
+  "pca_role": "training diagnostic only; retain selected scaled RFM for baseline",
+  "fit_partition": "train",
+  "fit_customers": 3497
+}

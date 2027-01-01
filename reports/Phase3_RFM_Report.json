@@ -1,0 +1,87 @@
+{
+  "phase2_cleaning_report_sha256": "72f87c1b2d6945af2f5444f52616fac6b4a6e4edd83d473e5928e28c411dc758",
+  "phase2_verification_sha256": "f11a4078332e69799aeb8f0a6d21b35768bd247c1dcccb8ef7ae94a85b716624",
+  "input_sha256": {
+    "train": "6666484c601906c644dbb2ab1793f065c24537d5765a6771fd489bff3a902d18",
+    "validation": "a5ad6304fbee24c3c4c38a0905f7bb98c894b7e780e927bf39a9542d63d6eb59",
+    "test": "c92ca224dd799a962bdf2cf711942967d636cc72f9d328593ce1876d4ceeda65"
+  },
+  "windows": {
+    "train": {
+      "window_start_inclusive": "2010-06-01",
+      "as_of_end_exclusive": "2010-12-01",
+      "phase2_transaction_rows": 386732,
+      "window_transaction_rows": 225116,
+      "outside_window_rows_retained_in_phase2": 161616,
+      "customers": 3497
+    },
+    "validation": {
+      "window_start_inclusive": "2010-12-01",
+      "as_of_end_exclusive": "2011-06-01",
+      "phase2_transaction_rows": 143740,
+      "window_transaction_rows": 143740,
+      "outside_window_rows_retained_in_phase2": 0,
+      "customers": 2718
+    },
+    "test": {
+      "window_start_inclusive": "2011-06-01",
+      "as_of_end_exclusive": "2011-12-01",
+      "phase2_transaction_rows": 248953,
+      "window_transaction_rows": 231926,
+      "outside_window_rows_retained_in_phase2": 17027,
+      "customers": 3471
+    }
+  },
+  "feature_definitions": {
+    "Recency": "calendar days since last eligible purchase, as of exclusive window end",
+    "Frequency": "distinct eligible purchase invoices within window",
+    "Monetary": "sum of Quantity times Price in GBP, gross positive purchases"
+  },
+  "active_customer_only": true,
+  "no_customer_id_as_feature": true,
+  "fit_partition": "train",
+  "retained_features": [
+    "Recency",
+    "Frequency",
+    "Monetary"
+  ],
+  "training_pca_explained_variance_ratio": [
+    0.6986424269779707,
+    0.22277864505749728,
+    0.07857892796453197
+  ],
+  "pca_used_for_baseline": false,
+  "training_spearman_correlation": {
+    "Recency": {
+      "Recency": 1.0,
+      "Frequency": -0.4634765745175468,
+      "Monetary": -0.39367306196866964
+    },
+    "Frequency": {
+      "Recency": -0.4634765745175468,
+      "Frequency": 1.0,
+      "Monetary": 0.7601091237323284
+    },
+    "Monetary": {
+      "Recency": -0.39367306196866964,
+      "Frequency": 0.7601091237323284,
+      "Monetary": 1.0
+    }
+  },
+  "parameters_sha256": "da9e58d431118555c214a7e13f0c7d2a874e80debff63d68dc808edd715f81f5",
+  "output_sha256": {
+    "rfm_train.csv": "1c7f615d491b3d5248a279d754ef2ceb27ed6d9395b95fdfad8c647126de3981",
+    "rfm_validation.csv": "48dbdbf3683ca03eb90e46fd97755e2fb07e28ce69b12772269da30283643f09",
+    "rfm_test.csv": "f3625350f4292724b6fc05123f08ad897035a6abfde784aa77c2a6d228b7724d",
+    "rfm_train_scaled.csv": "fb32b16e697ee90ddaca21d7f0bb3ce6914574bca616375ae3e51246f246804a",
+    "rfm_validation_scaled.csv": "46b08080ea1b10bb0ded8a7441f36e43502ab80b8c98c9803b5402649132b23b",
+    "rfm_test_scaled.csv": "f33dde6290dc1077e36d307d1fc9f797b81a6150935659bbdbf7f3df6726197a"
+  },
+  "figure_sha256": {
+    "01_training_distributions.png": "4e3102edb59f32e45bc585cb09d183717362469717d166791a0cc0e84e3da445",
+    "02_training_correlation.png": "eca657023ec9e99a035082f5c1ce60912409fe89f48ea17754c77c982cbc091a",
+    "03_pca_variance.png": "e3bbab6eef688f6a7940b46dd6cd449d0e1fdabe01cf5a205b49fd7f34639516",
+    "04_training_pca_projection.png": "29537f42a427b08b98b1b3341266b88eadffb46d1a4bb96ab4e6b3db0a33f6f0"
+  },
+  "phase2_inputs_unchanged": true
+}

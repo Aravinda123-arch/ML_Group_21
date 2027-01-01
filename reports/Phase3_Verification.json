@@ -1,0 +1,26 @@
+{
+  "status": "PASSED",
+  "rfm_report_sha256": "f011b28b9dc7f295fbe98407184f4832b4b19d0a399467364313b50f7ede89b0",
+  "all_customer_rfm_values_verified": true,
+  "training_only_statistics_verified": true,
+  "pca_variance_verified": true,
+  "phase2_inputs_unchanged": true,
+  "plots_verified": 4,
+  "windows": {
+    "train": {
+      "customers": 3497,
+      "transaction_rows": 225116,
+      "status": "PASSED"
+    },
+    "validation": {
+      "customers": 2718,
+      "transaction_rows": 143740,
+      "status": "PASSED"
+    },
+    "test": {
+      "customers": 3471,
+      "transaction_rows": 231926,
+      "status": "PASSED"
+    }
+  }
+}

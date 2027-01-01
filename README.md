@@ -128,6 +128,95 @@ Phase 1: Dataset Understanding and EDA – Completed after verification.
 Next: Phase 2 – Data Cleaning and Preprocessing.
 
 
+## Phase 1 – Dataset Understanding and Exploratory Data Analysis
+
+The Online Retail II dataset was inspected, converted from
+Excel to CSV, audited and analyzed without modifying or
+removing any original transaction records.
+
+### Dataset Conversion Results
+
+| Measurement | Result |
+|---|---:|
+| Year 2009–2010 worksheet | 525,461 |
+| Year 2010–2011 worksheet | 541,910 |
+| Original Excel records | 1,067,371 |
+| Converted CSV records | 1,067,371 |
+| Dataset attributes | 8 |
+| Records lost | 0 |
+| Conversion verification | Passed |
+
+### Dataset Quality Audit
+
+| Quality Issue | Records |
+|---|---:|
+| Missing customer IDs | 243,007 |
+| Missing product descriptions | 4,382 |
+| Exact duplicate records beyond first occurrence | 34,335 |
+| Cancellation invoice lines | 19,494 |
+| Negative quantities | 22,950 |
+| Zero quantities | 0 |
+| Negative prices | 5 |
+| Zero prices | 6,202 |
+
+Quality flags may overlap. No records were removed
+during Phase 1.
+
+### Exploratory Data Analysis Results
+
+| Measurement | Result |
+|---|---:|
+| Unique identified customers | 5,942 |
+| Unique invoice codes | 53,628 |
+| Unique product codes | 5,304 |
+| Distinct country/location labels | 43 |
+| Missing customer IDs | 22.77% |
+| UK transaction-line share | 91.94% |
+| Peak transaction month | November 2011 |
+| Peak monthly transaction lines | 84,711 |
+| EDA charts generated | 7 |
+| Raw dataset modified | No |
+
+### Generated Visualizations
+
+1. [Missing Value Analysis](reports/figures/01_missing_values.png)
+2. [Data Quality Flags](reports/figures/02_quality_flags.png)
+3. [Monthly Transaction Activity](reports/figures/03_monthly_activity.png)
+4. [Country Distribution](reports/figures/04_country_distribution.png)
+5. [Numerical Distributions](reports/figures/05_positive_distributions.png)
+6. [Outlier Analysis](reports/figures/06_outlier_boxplots.png)
+7. [Correlation Analysis](reports/figures/07_numeric_correlation.png)
+
+### Key Findings
+
+- Missing customer IDs affect customer-level segmentation.
+- Duplicate transactions require investigation.
+- Cancellations and negative quantities require appropriate handling.
+- Quantity and price distributions contain extreme values.
+- Geographical concentration may limit model generalization.
+- The original dataset was preserved for reproducibility.
+
+### Execution
+
+Run the following scripts using Python 3.12:
+
+1. src/convert_excel_to_csv.py
+2. src/data_quality_audit.py
+3. src/exploratory_data_analysis.py
+
+### Verification Evidence
+
+- [Conversion Verification](reports/conversion_verification.json)
+- [Data Quality Audit](reports/ShopSense_Phase1_Audit.json)
+- [EDA Summary](reports/EDA_summary.json)
+- [Phase 1 Documentation](reports/Phase1_Dataset_Understanding.md)
+
+All 1,067,371 original transaction records were preserved.
+
+### Next Phase
+
+Phase 2 – Data Cleaning and Preprocessing.
+
 
 ## Phase 2 – Data Cleaning and Preprocessing
 
@@ -180,3 +269,82 @@ All original records were reconciled successfully.
 
 RFM feature engineering, feature selection and scaling
 using training data without data leakage.
+
+
+
+## Phase 3 – RFM Feature Engineering and Selection
+
+Customer-level RFM features were generated using comparable
+six-calendar-month observation windows.
+
+### Feature Engineering
+
+| Feature | Description |
+|---|---|
+| Recency | Days since the last eligible purchase |
+| Frequency | Number of distinct purchase invoices |
+| Monetary | Total gross eligible purchase expenditure in GBP |
+
+Customer ID is retained for identification only and is not
+included as a machine learning feature.
+
+### RFM Dataset Results
+
+| Partition | Transaction Lines | Customer Records |
+|---|---:|---:|
+| Training | 225,116 | 3,497 |
+| Validation | 143,740 | 2,718 |
+| Testing | 231,926 | 3,471 |
+
+All Phase 2 source records remain preserved.
+
+### Feature Transformation and Selection
+
+- Applied log1p transformation to RFM features.
+- Applied Variance Threshold as an unsupervised filter method.
+- Retained Recency, Frequency and Monetary.
+- Applied StandardScaler fitted exclusively on training data.
+- Reused training-derived parameters for validation and testing.
+
+### Principal Component Analysis
+
+| Component | Explained Variance |
+|---|---:|
+| PC1 | 69.86% |
+| PC2 | 22.28% |
+| PC3 | 7.86% |
+| Combined PC1 and PC2 | 92.14% |
+
+PCA was used for dimensionality analysis and visualization.
+All three standardized RFM features are retained for
+baseline model development.
+
+### Generated Visualizations
+
+1. [RFM Distributions](reports/figures/rfm/01_training_distributions.png)
+2. [RFM Correlation](reports/figures/rfm/02_training_correlation.png)
+3. [PCA Explained Variance](reports/figures/rfm/03_pca_variance.png)
+4. [PCA Projection](reports/figures/rfm/04_training_pca_projection.png)
+
+### Execution
+
+Run the following scripts using Python 3.12:
+
+1. src/build_rfm_features.py
+2. src/verify_rfm_features.py
+
+Automated tests are available in tests/test_rfm_features.py.
+
+### Verification Evidence
+
+- [RFM Report](reports/Phase3_RFM_Report.json)
+- [Preprocessing Parameters](reports/Phase3_RFM_Parameters.json)
+- [Verification Report](reports/Phase3_Verification.json)
+
+RFM calculations, feature selection, scaling and PCA were
+verified successfully. No preprocessing parameters were
+fitted using validation or test data.
+
+### Next Phase
+
+Individual baseline model development and evaluation.
