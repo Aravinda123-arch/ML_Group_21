@@ -1,6 +1,5 @@
-# Planned Phase 1 environment, verified in the earlier standalone implementation.
-# Install when Phase 1 commences. Add model dependencies later.
 pandas==2.2.3
 numpy==2.3.5
 openpyxl==3.1.5
 matplotlib==3.10.8
+scikit-learn==1.8.0
