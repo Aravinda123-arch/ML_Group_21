@@ -1,0 +1,27 @@
+{
+  "rows": 1067371,
+  "columns": 8,
+  "raw_csv_sha256": "4a1e2b359a6d6b36e0b708ee4bb63dfa60bd0b6c9565de790252a9df8f9b41b4",
+  "raw_csv_unchanged": true,
+  "records_removed_from_raw": 0,
+  "missing_customer_id_pct": 22.766872999172733,
+  "uk_transaction_line_pct": 91.93897904290074,
+  "peak_month": "2011-11",
+  "peak_month_lines": 84711,
+  "positive_counts_for_histograms": {
+    "Quantity": 1044421,
+    "Price": 1061164
+  },
+  "correlation_paired_rows": 1067371,
+  "quantity_price_pearson": -0.0013187514887231867,
+  "quantity_price_spearman": -0.39898424909839786,
+  "figures": [
+    "01_missing_values.png",
+    "02_quality_flags.png",
+    "03_monthly_activity.png",
+    "04_country_distribution.png",
+    "05_positive_distributions.png",
+    "06_outlier_boxplots.png",
+    "07_numeric_correlation.png"
+  ]
+}
