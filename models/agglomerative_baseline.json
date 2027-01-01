@@ -1,0 +1,43 @@
+{
+  "algorithm": "AgglomerativeClustering",
+  "linkage": "ward",
+  "metric": "euclidean",
+  "n_clusters": 4,
+  "training_features": [
+    "Recency_log_scaled",
+    "Frequency_log_scaled",
+    "Monetary_log_scaled"
+  ],
+  "training_centroids": [
+    [
+      -1.18830790609029,
+      1.499690648206629,
+      1.210095784349035
+    ],
+    [
+      0.33545179073100806,
+      0.06419572243548616,
+      0.29044576787849324
+    ],
+    [
+      -0.9960698347276272,
+      -0.5345080778147124,
+      -0.5340210923604011
+    ],
+    [
+      0.8899728465228841,
+      -0.8200201799171544,
+      -0.9499576442238022
+    ]
+  ],
+  "labels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "assignment_rule": "nearest Euclidean training centroid (proxy, not Ward predict)",
+  "training_partition": "train",
+  "parameters_sha256": "da9e58d431118555c214a7e13f0c7d2a874e80debff63d68dc808edd715f81f5",
+  "rfm_train_scaled_sha256": "fb32b16e697ee90ddaca21d7f0bb3ce6914574bca616375ae3e51246f246804a"
+}

@@ -348,3 +348,95 @@ fitted using validation or test data.
 ### Next Phase
 
 Individual baseline model development and evaluation.
+
+
+
+## Phase 4 – Agglomerative Clustering Baseline
+
+### Individual Model Development
+
+- Member: W. D. Kusal Aravinda
+- Student ID: CIT-24-01-0427
+- Algorithm: Agglomerative Hierarchical Clustering
+- Machine learning category: Unsupervised learning
+
+### Baseline Configuration
+
+| Parameter | Value |
+|---|---|
+| Number of clusters | 4 |
+| Linkage method | Ward |
+| Distance metric | Euclidean |
+| Input features | Standardized log-transformed RFM |
+| Training customers | 3,497 |
+| Validation customers | 2,718 |
+
+### Baseline Evaluation
+
+| Metric | Training | Validation Proxy |
+|---|---:|---:|
+| Silhouette Score | 0.2900 | 0.3503 |
+| Davies-Bouldin Index | 1.0427 | 1.0172 |
+
+Validation customers were assigned to the nearest
+training-cluster centroid without refitting the hierarchy.
+The test partition was not used.
+
+### Training Cluster Distribution
+
+| Cluster | Customers |
+|---|---:|
+| C0 | 648 |
+| C1 | 1,371 |
+| C2 | 533 |
+| C3 | 945 |
+| Total | 3,497 |
+
+### Preliminary Customer Segments
+
+- C0: High-value active customers.
+- C1: Established occasional customers.
+- C2: Recent low-frequency customers.
+- C3: Less-active customers.
+
+These interpretations will be reviewed after optimization.
+
+### Generated Visualizations
+
+1. [Ward Dendrogram](reports/figures/agglomerative_baseline/01_ward_dendrogram.png)
+2. [Cluster Sizes](reports/figures/agglomerative_baseline/02_cluster_sizes.png)
+3. [PCA Cluster Visualization](reports/figures/agglomerative_baseline/03_training_pca_clusters.png)
+4. [Silhouette Analysis](reports/figures/agglomerative_baseline/04_training_silhouette.png)
+5. [Cluster Profiles](reports/figures/agglomerative_baseline/05_training_cluster_profiles.png)
+
+### Execution
+
+Run the following scripts using Python 3.12:
+
+1. src/train_agglomerative_baseline.py
+2. src/verify_agglomerative_baseline.py
+
+Automated tests are available in
+tests/test_agglomerative_baseline.py.
+
+### Verification Evidence
+
+- [Baseline Report](reports/Phase4_Agglomerative_Baseline.json)
+- [Verification Report](reports/Phase4_Agglomerative_Verification.json)
+- [Baseline Model Parameters](models/agglomerative_baseline.json)
+
+All baseline model verification checks passed.
+
+### Limitations
+
+Agglomerative clustering does not provide a native
+prediction method for unseen customers. Nearest-training-
+centroid assignment is used as an approximation.
+
+The number of clusters is a baseline configuration
+and has not yet been optimized.
+
+### Next Phase
+
+Agglomerative model optimization, linkage comparison,
+cluster-count selection and stability evaluation.

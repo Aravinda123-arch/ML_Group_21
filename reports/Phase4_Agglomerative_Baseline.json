@@ -1,0 +1,114 @@
+{
+  "baseline_configuration": {
+    "n_clusters": 4,
+    "linkage": "ward",
+    "metric": "euclidean"
+  },
+  "configuration_selected_by": "predeclared baseline; no tuning",
+  "train_customers": 3497,
+  "validation_customers": 2718,
+  "test_loaded": false,
+  "fit_partition": "train",
+  "validation_assignment": "nearest Euclidean training centroid (proxy, not Ward predict)",
+  "train_nearest_centroid_agreement": 0.8939090649127824,
+  "train_metrics": {
+    "silhouette": 0.29000211798561865,
+    "davies_bouldin": 1.04273364007367,
+    "occupied_clusters": 4
+  },
+  "validation_proxy_metrics": {
+    "silhouette": 0.35033984229898224,
+    "davies_bouldin": 1.0172134892888054,
+    "occupied_clusters": 4
+  },
+  "train_profiles": [
+    {
+      "cluster": 0,
+      "customers": 648,
+      "share_pct": 18.530168716042322,
+      "median_recency_days": 7.0,
+      "median_frequency": 6.0,
+      "median_monetary_gbp": 2066.415
+    },
+    {
+      "cluster": 1,
+      "customers": 1371,
+      "share_pct": 39.20503288533028,
+      "median_recency_days": 45.0,
+      "median_frequency": 2.0,
+      "median_monetary_gbp": 801.69
+    },
+    {
+      "cluster": 2,
+      "customers": 533,
+      "share_pct": 15.241635687732343,
+      "median_recency_days": 9.0,
+      "median_frequency": 1.0,
+      "median_monetary_gbp": 326.74
+    },
+    {
+      "cluster": 3,
+      "customers": 945,
+      "share_pct": 27.023162710895054,
+      "median_recency_days": 85.0,
+      "median_frequency": 1.0,
+      "median_monetary_gbp": 221.65
+    }
+  ],
+  "validation_profiles": [
+    {
+      "cluster": 0,
+      "customers": 391,
+      "share_pct": 14.385577630610744,
+      "median_recency_days": 12.0,
+      "median_frequency": 6.0,
+      "median_monetary_gbp": 2512.41
+    },
+    {
+      "cluster": 1,
+      "customers": 846,
+      "share_pct": 31.125827814569536,
+      "median_recency_days": 47.0,
+      "median_frequency": 2.0,
+      "median_monetary_gbp": 878.0999999999999
+    },
+    {
+      "cluster": 2,
+      "customers": 352,
+      "share_pct": 12.950699043414275,
+      "median_recency_days": 13.0,
+      "median_frequency": 1.0,
+      "median_monetary_gbp": 356.21500000000003
+    },
+    {
+      "cluster": 3,
+      "customers": 1129,
+      "share_pct": 41.537895511405445,
+      "median_recency_days": 96.0,
+      "median_frequency": 1.0,
+      "median_monetary_gbp": 230.78
+    }
+  ],
+  "rfm_report_sha256": "f011b28b9dc7f295fbe98407184f4832b4b19d0a399467364313b50f7ede89b0",
+  "parameters_sha256": "da9e58d431118555c214a7e13f0c7d2a874e80debff63d68dc808edd715f81f5",
+  "input_sha256": {
+    "rfm_train.csv": "1c7f615d491b3d5248a279d754ef2ceb27ed6d9395b95fdfad8c647126de3981",
+    "rfm_train_scaled.csv": "fb32b16e697ee90ddaca21d7f0bb3ce6914574bca616375ae3e51246f246804a",
+    "rfm_validation.csv": "48dbdbf3683ca03eb90e46fd97755e2fb07e28ce69b12772269da30283643f09",
+    "rfm_validation_scaled.csv": "46b08080ea1b10bb0ded8a7441f36e43502ab80b8c98c9803b5402649132b23b"
+  },
+  "model_sha256": "9e7a4ade90c124d830661189ea46331e3e2fd69c760f447fc3e9403d5dd7480e",
+  "assignment_sha256": {
+    "agglomerative_train_assignments.csv": "b2690e669f31c88ce764b2c3f3d3a1b70434100a10b3fd895f4f701add77cb09",
+    "agglomerative_validation_assignments.csv": "3e1b87317258581f2125e370eae23be870efcc0498f938154fcf399c4ce12e9b"
+  },
+  "figure_sha256": {
+    "01_ward_dendrogram.png": "457dd6c80f1ef820dceb5e14c7a5c8cb1016d63ef038824b0894b7fc60f943b3",
+    "02_cluster_sizes.png": "ebf51c536db7a255682b6c4ea46683d50b387c18a39d188ea29fb11a0e7d1568",
+    "03_training_pca_clusters.png": "fe947e273b5e3e513c0b98fa183e4579ea3aef507cbd0903fedb0037c2613f66",
+    "04_training_silhouette.png": "3683d58c9801818897382909cc080dd9bc979a014b0adb57d88a48e45c2bd32e",
+    "05_training_cluster_profiles.png": "dd5b1e3169be694841e9130c52d20781538984cc356338bf57d6525eff26c557"
+  },
+  "ari": null,
+  "ari_note": "Stability and temporal agreement evaluated in later phase."
+}

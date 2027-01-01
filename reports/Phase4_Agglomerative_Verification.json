@@ -1,0 +1,13 @@
+{
+  "status": "PASSED",
+  "baseline_report_sha256": "ad0ae44ab3a23b54aa8ca5e3a32709671226c4b1332e2ec673b5edb8fa00e544",
+  "training_partition_reproduced": true,
+  "validation_proxy_verified": true,
+  "metrics_and_profiles_verified": true,
+  "plots_verified": 5,
+  "test_loaded": false,
+  "customer_counts": {
+    "train": 3497,
+    "validation": 2718
+  }
+}
